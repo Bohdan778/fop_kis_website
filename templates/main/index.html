@@ -1,0 +1,139 @@
+﻿{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Головна - ФОП Кісь І.І.{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero">
+    <div class="container">
+        <div class="hero-content">
+            <h1>Магазин "Господар"</h1>
+            <p>Ваш надійний партнер у світі будматеріалів, сантехніки та залізних виробів. Якісні товари за найбільш конкурентними цінами.</p>
+            <a href="#contact" class="btn btn-primary">Зв'язатися з нами</a>
+        </div>
+    </div>
+</section>
+
+<!-- About Section -->
+<section id="about" class="section">
+    <div class="container">
+        <h2 class="section-title">Про підприємця</h2>
+        <p class="section-subtitle">ФОП "Кісь І.І." — це сімейний бізнес, заснований на довірі та якості. Ми працюємо на ринку будівельних матеріалів вже понад 10 років, пропонуючи нашим клієнтам лише перевірені товари від надійних постачальників. Наша мета — допомогти вам з будь-яким ремонтом чи будівництвом, надаючи професійні консультації та якісну продукцію.</p>
+    </div>
+</section>
+
+<!-- Services Section -->
+<section id="services" class="section bg-light">
+    <div class="container">
+        <h2 class="section-title">Наші послуги</h2>
+        <div class="services-grid">
+            {% for service in services %}
+            <div class="service-card">
+                <h3>{{ service.title }}</h3>
+                <p>{{ service.description }}</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- Assortment Section -->
+<section id="assortment" class="section">
+    <div class="container">
+        <h2 class="section-title">Основний асортимент</h2>
+        <div class="assortment-grid">
+            {% for category in categories %}
+            <a href="{% url 'main:product_list' category.id %}" class="assortment-btn">
+                <div class="assortment-icon">
+                    <i class="fas fa-tools"></i>
+                </div>
+                <span>{{ category.name }}</span>
+            </a>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- Contact Section -->
+<section id="contact" class="section bg-light">
+    <div class="container">
+        <h2 class="section-title">Контакти</h2>
+        <div class="contact-grid">
+            <div class="contact-form-wrapper">
+                <h3>Напишіть нам{% if product_name %} про замовлення{% endif %}</h3>
+                {% if messages %}
+                    {% for message in messages %}
+                    <div class="alert alert-success">{{ message }}</div>
+                    {% endfor %}
+                {% endif %}
+                <form method="post">
+                    {% csrf_token %}
+                    <div class="form-group">
+                        <label for="id_name">Ваше ім'я</label>
+                        <input type="text" id="id_name" name="name" placeholder="Ваше ім'я" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="id_email">Ваш Email</label>
+                        <input type="email" id="id_email" name="email" placeholder="Ваш Email" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="id_phone">Ваш телефон</label>
+                        <input type="tel" id="id_phone" name="phone" placeholder="Ваш телефон">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="id_message">Повідомлення</label>
+                        <textarea id="id_message" name="message" placeholder="Опишіть ваш запит..." rows="5" required></textarea>
+                    </div>
+                    
+                    {% if product_name %}
+                    <div style="background: #f0f9ff; border-left: 4px solid var(--primary-light); padding: 1rem; border-radius: 6px; margin-bottom: 1rem;">
+                        <p style="margin: 0; font-size: 0.9rem; color: var(--text-color);"><strong>📦 Товар для замовлення:</strong> <span id="product-display">{{ product_name }}</span></p>
+                    </div>
+                    {% endif %}
+                    
+                    <button type="submit" class="btn btn-primary">Відправити замовлення</button>
+                </form>
+            </div>
+            <div class="contact-map-wrapper">
+                <h3>Ми на карті</h3>
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2548.9813693281387!2d30.522815!3d50.4501!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x40d4cef2a6b6f6b1%3A0x5b9e8b9e8b9e8b9e!2sKyiv%2C%20Ukraine!5e0!3m2!1sen!2sus!4v1234567890123" width="100%" height="400" style="border:0; border-radius: 8px;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+        </div>
+
+        <div class="contact-info-section">
+            <h4>Як замовити?</h4>
+            <p>Для замовлення товарів, будь ласка, зателефонуйте нам за номером: <a href="tel:+380971234567"><strong>+38 (097) 123-45-67</strong></a></p>
+            <p>або заповніть форму контактів вище.</p>
+            <p><strong>Адреса:</strong> м. Київ, вул. Прикладів, 1</p>
+            <p><strong>Графік роботи:</strong> Пн-Пт 9:00-18:00, Сб 10:00-16:00, Нд - вихідний</p>
+        </div>
+    </div>
+</section>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Отримуємо дані з localStorage
+    const selectedProduct = localStorage.getItem('selectedProduct');
+    const selectedProductId = localStorage.getItem('selectedProductId');
+    
+    if (selectedProduct && selectedProductId) {
+        // Якщо є товар в localStorage, додаємо його в повідомлення
+        const messageField = document.getElementById('id_message');
+        if (messageField) {
+            const currentMessage = messageField.value;
+            messageField.value = "📦 Товар для замовлення: " + selectedProduct + "\n\n" + currentMessage;
+        }
+        
+        // Очищуємо localStorage після використання
+        setTimeout(() => {
+            localStorage.removeItem('selectedProduct');
+            localStorage.removeItem('selectedProductId');
+        }, 100);
+    }
+});
+</script>
+{% endblock %}

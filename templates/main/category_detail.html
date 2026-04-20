@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+{% block title %}{{ category.name }} - Асортимент{% endblock %}
+
+{% block content %}
+<h1 class="text-center fade-in-section">{{ category.name }}</h1>
+
+<!-- Image Gallery Section -->
+<h2 class="fade-in-section">Галерея</h2>
+<div class="row fade-in-section">
+    {% for image in category.images.all %}
+    <div class="col-md-4">
+        <div class="card">
+            <img src="{{ image.image.url }}" class="gallery-img" alt="Зображення для {{ category.name }}">
+        </div>
+    </div>
+    {% empty %}
+    <div class="col text-center">
+        <p>Для цієї категорії ще не додано зображень.</p>
+    </div>
+    {% endfor %}
+</div>
+
+<!-- Products Section -->
+<hr class="hr my-5">
+<h2 class="fade-in-section">Товари в цій категорії</h2>
+<div class="row fade-in-section">
+    {% for product in products %}
+    <div class="col-md-4 col-lg-3">
+        <a href="{% url 'product_detail' pk=product.pk %}">
+            <div class="card">
+                <img src="{{ product.image.url|default:'/static/img/placeholder.png' }}" class="card-img" alt="{{ product.name }}">
+                <div class="card-body">
+                    <h5 class="card-title">{{ product.name }}</h5>
+                    <p class="card-text">{{ product.description|truncatewords:15 }}</p>
+                    <p class="card-price">{{ product.price }} грн</p>
+                </div>
+            </div>
+        </a>
+    </div>
+    {% empty %}
+    <div class="col text-center">
+        <p>В цій категорії товари ще не додано.</p>
+    </div>
+    {% endfor %}
+</div>
+
+<div class="text-center">
+    <a href="{% url 'assortment' %}" class="btn btn-secondary">Повернутися до асортименту</a>
+</div>
+{% endblock %}

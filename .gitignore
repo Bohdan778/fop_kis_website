@@ -1,0 +1,18 @@
+# Створено Gemini Code Assist
+
+# Віртуальне середовище
+venv/
+/venv/
+
+# Python кеш
+*.pyc
+__pycache__/
+
+# Файли конфігурації середовища
+.env
+
+# База даних
+db.sqlite3
+
+# Локальні налаштування Django
+local_settings.py

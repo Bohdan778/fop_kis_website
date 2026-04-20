@@ -1,0 +1,64 @@
+﻿{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ category.name }} - Асортимент{% endblock %}
+
+{% block content %}
+<section class="section">
+    <div class="container">
+        <a href="{% url 'main:index' %}#assortment" class="btn-back">&larr; Повернутися до категорій</a>
+        <h2 class="section-title">{{ category.name }}</h2>
+        <p class="section-subtitle">Ознайомтеся з асортиментом наших товарів. Для замовлення або консультації, будь ласка, <a href="{% url 'main:index' %}#contact">зв'яжіться з нами</a>.</p>
+
+        {% if page_obj %}
+        <div class="products-grid">
+            {% for product in page_obj %}
+            <div class="product-card">
+                {% if product.image %}
+                    <img src="{{ product.image.url }}" alt="{{ product.name }}" class="product-image">
+                {% else %}
+                    <img src="https://picsum.photos/300/200?random={{ product.id }}&category=construction,tools,hardware" alt="{{ product.name }}" class="product-image">
+                {% endif %}
+                <div class="product-card-body">
+                    <h3 class="product-title">{{ product.name }}</h3>
+                    {% if product.price %}
+                        <p class="product-price">{{ product.price|floatformat:"2" }}</p>
+                    {% endif %}
+                    <p class="product-description">{{ product.description|truncatewords:20 }}</p>
+                    <a href="{{ product.get_absolute_url }}" class="btn btn-primary product-btn">Дізнатися більше</a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+
+        {% if page_obj.paginator.num_pages > 1 %}
+        <div class="pagination">
+            {% if page_obj.has_previous %}
+                <a href="?page=1" class="page-link" title="Перша сторінка">⏮️</a>
+                <a href="?page={{ page_obj.previous_page_number }}" class="page-link" title="Попередня">⬅️</a>
+            {% endif %}
+            {% for num in page_obj.paginator.page_range %}
+                {% if page_obj.number == num %}
+                    <span class="page-link current" title="Поточна сторінка">{{ num }}</span>
+                {% elif num > page_obj.number|add:'-2' and num < page_obj.number|add:'2' %}
+                    <a href="?page={{ num }}" class="page-link">{{ num }}</a>
+                {% endif %}
+            {% endfor %}
+            {% if page_obj.has_next %}
+                <a href="?page={{ page_obj.next_page_number }}" class="page-link" title="Наступна">➡️</a>
+                <a href="?page={{ page_obj.paginator.num_pages }}" class="page-link" title="Остання">⏭️</a>
+            {% endif %}
+        </div>
+        {% endif %}
+        {% else %}
+        <p class="text-center mt-5">На даний момент у цій категорії немає товарів. Зателефонуйте нам для уточнення наявності.</p>
+        {% endif %}
+
+        <div class="contact-info-section">
+            <h4>Як замовити?</h4>
+            <p>Для замовлення товарів, будь ласка, зателефонуйте нам за номером: <a href="tel:+380971234567"><strong>+38 (097) 123-45-67</strong></a></p>
+        </div>
+
+    </div>
+</section>
+{% endblock %}

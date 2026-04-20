@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+{% block title %}Контакти - ФОП Кісь І.І.{% endblock %}
+
+{% block content %}
+<h1 class="text-center fade-in-section">Контакти</h1>
+
+{% if messages %}
+    {% for message in messages %}
+    <div class="alert alert-success fade-in-section">
+        {{ message }}
+        <button type="button" class="alert-close" aria-label="Close"><i class="fas fa-times"></i></button>
+    </div>
+    {% endfor %}
+{% endif %}
+
+<div class="row fade-in-section">
+    <div class="col-md-6">
+        <h2>Напишіть нам</h2>
+        <form method="post">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit" class="btn btn-primary">Відправити повідомлення</button>
+        </form>
+    </div>
+    <div class="col-md-6">
+        <h2>Наша адреса</h2>
+        <p><strong>Адреса:</strong> м. Львів, вул. Будівельна, 1</p>
+        <p><strong>Телефон:</strong> <a href="tel:+380971234567">+38 (097) 123-45-67</a></p>
+        <a href="tel:+380971234567" class="btn btn-success">Зателефонувати</a>
+
+        <h2 class="mt-5">Ми на карті</h2>
+        <div id="map" style="height: 400px; width: 100%;"></div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    // Замініть 'YOUR_GOOGLE_MAPS_API_KEY' на ваш реальний API-ключ
+    const googleMapsApiKey = 'YOUR_GOOGLE_MAPS_API_KEY';
+</script>
+<script src="https://maps.googleapis.com/maps/api/js?key=YOUR_GOOGLE_MAPS_API_KEY&callback=initMap" async defer></script>
+{% endblock %}
